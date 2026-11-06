@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cửa hàng | Urban Pulse</title>
+<meta name="description" content="Cửa hàng streetwear Urban Pulse: áo thun, hoodie, quần cargo và phụ kiện. Giao nhanh, đổi size 7 ngày.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://urbanpulse.vercel.app/shop.html">
+<meta name="theme-color" content="#15295a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Be+Vietnam+Pro:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300;1,9..144,500&display=swap">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body data-scripts="js/shop.js">
+<div data-include="inc/header.html" class="inc-h"></div>
+<main class="wrap shop" id="main">
+ <nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><b aria-current="page">Cửa hàng</b></nav>
+ <header class="shop__head"><h1 class="slab" id="shopTitle">Cửa hàng</h1><p id="shopSub"></p></header>
+ <div class="shop__bar">
+  <div class="chips" id="catChips" role="group" aria-label="Danh mục"></div>
+  <div class="shop__tools"><button type="button" class="pill pill--out" id="fToggle" aria-expanded="false" aria-controls="filters">Bộ lọc <span id="fCount"></span></button>
+   <label class="sortl">Sắp xếp <select id="sort" class="sel"></select></label></div>
+ </div>
+ <div class="shop__body">
+  <aside class="filters" id="filters" aria-label="Bộ lọc sản phẩm"></aside>
+  <section aria-label="Danh sách sản phẩm">
+   <div class="shop__top"><p id="count" role="status" aria-live="polite"></p><div class="actives" id="active"></div></div>
+   <div class="grid grid--products" id="shopGrid"></div>
+   <div class="empty" id="empty" hidden><h2 class="slab">Chưa tìm thấy sản phẩm</h2><p>Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm kiếm.</p><button type="button" class="pill" id="emptyReset">Xem tất cả sản phẩm</button></div>
+  </section>
+ </div>
+</main>
+<div data-include="inc/footer.html"></div>
+<div data-include="inc/overlays.html"></div>
+<script src="js/boot.js"></script>
+</body>
+</html>

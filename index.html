@@ -19,33 +19,8 @@
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
-<div class="ann"><span>Miễn phí giao hàng từ <b>500k</b></span><span>Giảm <b>10%</b> cho đơn đầu tiên</span><span>Giao nhanh 2 giờ nội thành</span></div>
-<header class="hdr"><div class="wrap"><nav class="nav" aria-label="Điều hướng chính"><a class="logo" href="#">Urban Pulse</a>
-  <div class="menu" id="menu"><ul class="menu__list">
-   <li><a href="#drops">Hàng mới <em class="dot">New</em></a></li>
-   <li class="has-sub mega"><button class="top" aria-expanded="false" aria-controls="sub-ao">Áo<i class="chev"></i></button>
-    <div class="sub" id="sub-ao"><div class="mega__in">
-     <div><h3>Theo loại</h3><a href="#drops">Áo thun</a><a href="#drops">Áo polo</a><a href="#drops">Hoodie</a><a href="#drops">Áo khoác</a><a href="#drops">Áo sơ mi</a></div>
-     <div><h3>Theo form</h3><a href="#drops">Boxy</a><a href="#drops">Oversize</a><a href="#drops">Regular</a><a href="#drops">Crop</a></div>
-     <a class="feat" href="#drops"><span class="tag">Drop 05</span><b>Varsity Collection</b><span>Xem bộ sưu tập</span></a>
-    </div></div></li>
-   <li class="has-sub"><button class="top" aria-expanded="false" aria-controls="sub-quan">Quần<i class="chev"></i></button>
-    <div class="sub sub--drop" id="sub-quan"><a href="#drops">Quần dài</a><a href="#drops">Quần short</a><a href="#drops">Cargo</a><a href="#drops">Jogger</a></div></li>
-   <li class="has-sub"><button class="top" aria-expanded="false" aria-controls="sub-pk">Phụ kiện<i class="chev"></i></button>
-    <div class="sub sub--drop" id="sub-pk"><a href="#drops">Mũ</a><a href="#drops">Túi và balo</a><a href="#drops">Vớ</a></div></li>
-   <li><a href="#look">Lookbook</a></li><li><a href="#wall">Cộng đồng</a></li>
-   <li class="has-sub"><button class="top" aria-expanded="false" aria-controls="sub-ht">Hỗ trợ<i class="chev"></i></button>
-    <div class="sub sub--drop" id="sub-ht"><a href="#stores">Hệ thống cửa hàng</a><a href="#">Tra cứu đơn hàng</a><a href="#">Hướng dẫn chọn size</a><a href="#">Đổi trả</a></div></li>
-  </ul>
-  <div class="menu__foot"><a class="pill" href="#">Chat Zalo</a><a class="pill pill--out" href="#">Gọi hotline</a></div></div>
-  <div class="tools">
-   <button class="ibtn" id="sbtn" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-   <a class="pill" href="#"><span class="lbl">Giỏ hàng&nbsp;</span>(2)</a>
-   <button class="ibtn burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></div>
-  </nav></div>
- <div class="search" id="search"><form id="sf" role="search"><input type="search" placeholder="Tìm áo thun, hoodie, quần cargo..." aria-label="Tìm kiếm sản phẩm"><button class="pill" type="submit">Tìm</button></form><div class="q"><button type="button">Áo thun boxy</button><button type="button">Hoodie</button><button type="button">Quần cargo</button><button type="button">Mũ</button></div></div>
-</header><div class="scrim" id="scrim"></div>
+<body data-libs="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js,https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js,https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" data-scripts="js/three-scene.js,js/animations.js,js/home.js">
+<div data-include="inc/header.html" class="inc-h"></div>
 
 <main>
 <div class="wrap hero">
@@ -102,7 +77,8 @@
 <div class="wrap cats"><a class="cat" href="#drops" data-go="ao"><b>Áo</b><span>12 mẫu · thun, hoodie, khoác</span></a><a class="cat" href="#drops" data-go="quan"><b>Quần</b><span>8 mẫu · cargo, jogger, short</span></a><a class="cat" href="#drops" data-go="pk"><b>Phụ kiện</b><span>6 mẫu · mũ, túi, vớ</span></a></div>
 <section class="wrap" id="drops"><h2 class="slab">Drop 05</h2>
  <div class="chips" id="chips" role="group" aria-label="Lọc sản phẩm"><button class="chip" data-f="all" aria-pressed="true">Tất cả</button><button class="chip" data-f="ao" aria-pressed="false">Áo</button><button class="chip" data-f="quan" aria-pressed="false">Quần</button><button class="chip" data-f="pk" aria-pressed="false">Phụ kiện</button></div>
- <div class="grid grid--products" id="productGrid" aria-live="polite"></div></section>
+ <div class="grid grid--products" id="productGrid" aria-live="polite"></div>
+ <p style="margin-top:2rem;text-align:center"><a class="pill pill--out" href="shop.html">Xem tất cả sản phẩm</a></p></section>
 
 <div class="perks"><div class="perk"><h3>Giao trong 2 giờ</h3><p>Nội thành TP.HCM và Hà Nội, miễn phí đơn từ 500k.</p></div><div class="perk"><h3>Đổi size dễ dàng</h3><p>Đổi trong 7 ngày nếu chưa giặt, không cần lý do.</p></div><div class="perk"><h3>Thanh toán linh hoạt</h3><p>Quét VietQR, ví điện tử hoặc mua trước trả sau.</p></div><div class="perk"><h3>Hàng chính hãng</h3><p>Mỗi mẫu chỉ sản xuất một đợt, có tem xác thực.</p></div></div>
 <div class="wrap look" id="look">
@@ -120,18 +96,11 @@
  </div><p class="small" style="margin-top:2.5rem">Chấm đỏ trên ảnh là sản phẩm gắn thẻ, rê chuột hoặc chạm để xem tên và giá.</p></section>
 </main>
 
-<div class="fab"><a href="#" aria-label="Chat Zalo">Zalo</a><a href="#" aria-label="Gọi hotline">Gọi</a></div>
-<section class="wrap" style="padding-block:2rem 4rem"><div class="news"><div><h2 class="slab">Nhận tin drop sớm</h2><p>Để lại email để nhận mã giảm 10% cho đơn đầu tiên và thông báo trước giờ mở bán mỗi đợt hàng. Bằng việc đăng ký, bạn đồng ý cho Urban Pulse dùng email này cho mục đích marketing.</p></div><form id="nf"><input type="email" required placeholder="email@cuaban.com" aria-label="Email"><button class="pill" type="submit">Đăng ký</button><span id="nmsg" role="status"></span></form></div></section>
-<footer class="wrap"><div class="fcols"><div><a class="logo" href="#">Urban Pulse</a><p class="small" style="margin-top:.6rem;max-width:30ch">Streetwear cho thế hệ thích nổi bật và thoải mái.</p></div><div><h3>Mua sắm</h3><a href="#">Drop mới</a><a href="#">Áo</a><a href="#">Quần</a><a href="#">Phụ kiện</a></div><div><h3>Hỗ trợ</h3><a href="#">Hướng dẫn chọn size</a><a href="#">Đổi trả</a><a href="#">Theo dõi đơn hàng</a></div><div><h3>Kết nối</h3><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div></div><div class="legal small" id="stores"><p><b>Hệ thống cửa hàng:</b> [Địa chỉ cửa hàng 1] · [Địa chỉ cửa hàng 2] · Hotline [số hotline] (9:00 – 21:00)</p><p>[Tên công ty hoặc hộ kinh doanh] · GPKD số [số] · [Địa chỉ trụ sở] · Email [email liên hệ]</p><nav aria-label="Chính sách"><a href="#">Chính sách vận chuyển</a><a href="#">Chính sách đổi trả</a><a href="#">Chính sách kiểm hàng</a><a href="#">Chính sách thanh toán</a><a href="#">Chính sách bảo mật</a></nav></div>
-<p class="small" style="padding-bottom:2rem">© 2026 Urban Pulse · Thanh toán VietQR, ví điện tử, mua trước trả sau</p></footer>
+<div data-include="inc/overlays.html"></div>
+<div data-include="inc/newsletter.html"></div>
+<div data-include="inc/footer.html"></div>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/mock-data.js"></script>
-<script src="js/three-scene.js"></script>
-<script src="js/animations.js"></script>
-<script src="js/main.js"></script>
+<script src="js/boot.js"></script>
 </body>
 </html>
