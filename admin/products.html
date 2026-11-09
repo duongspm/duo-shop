@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sản phẩm | Urban Pulse Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-base="../" data-admin data-core="js/firebase-config.js,js/firebase-init.js,js/mock-data.js,js/store.js,js/orders.js,admin/js/core.js,js/notify.js,admin/js/auth.js" data-scripts="admin/js/products.js">
+<div class="adm">
+<div data-include="inc/sidebar.html"></div>
+<main class="main">
+<header class="top"><button type="button" class="burger" id="sideBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="side">☰</button><h1>Sản phẩm</h1><span class="sp"></span><button class="btn" id="bAdd" type="button">+ Thêm sản phẩm</button></header>
+<div class="bar-t"><input class="in" id="q" type="search" placeholder="Tìm tên sản phẩm" aria-label="Tìm sản phẩm"><select class="sel" id="fcat" aria-label="Danh mục"></select><select class="sel" id="fst" aria-label="Trạng thái"><option value="">Mọi trạng thái</option><option value="active">Đang bán</option><option value="draft">Nháp</option><option value="hidden">Đã ẩn</option></select><span class="sp"></span><button class="btn btn--ghost btn--sm" id="bExport" type="button">Sao lưu JSON</button><button class="btn btn--ghost btn--sm" id="bImport" type="button">Khôi phục từ file</button><input type="file" id="fImport" accept="application/json" hidden><button class="btn btn--ghost btn--sm" id="bReset" type="button">Dữ liệu mẫu</button></div>
+<div class="card"><div class="tw" id="list"></div></div>
+</main>
+</div>
+<div data-include="inc/ui.html"></div>
+<dialog class="dlg" id="pdlg" aria-labelledby="pTitle"><form id="pform" novalidate>
+<header class="dlg__h"><h2 id="pTitle">Sản phẩm</h2><button type="button" class="x" data-close aria-label="Đóng">✕</button></header>
+<div class="dlg__b"><div class="fg">
+<div class="f"><label for="p-name">Tên sản phẩm</label><input class="in" id="p-name"><p class="err" id="e-name"></p></div>
+<div class="f"><label for="p-slug">Đường dẫn (slug)</label><input class="in" id="p-slug"><p class="err" id="e-slug"></p></div>
+<div class="f"><label for="p-cat">Danh mục</label><select class="sel" id="p-cat"></select></div>
+<div class="f"><label for="p-type">Hình dạng ảnh giữ chỗ</label><select class="sel" id="p-type"><option value="top">Áo</option><option value="pants">Quần</option><option value="cap">Mũ</option><option value="bag">Túi</option></select></div>
+<div class="f"><label for="p-price">Giá bán (đ)</label><input class="in" id="p-price" type="number" min="0" step="1000"><p class="err" id="e-price"></p></div>
+<div class="f"><label for="p-compare">Giá gốc để gạch (đ, không bắt buộc)</label><input class="in" id="p-compare" type="number" min="0" step="1000"><p class="err" id="e-compare"></p></div>
+<div class="f"><label for="p-status">Trạng thái</label><select class="sel" id="p-status"><option value="active">Đang bán</option><option value="draft">Nháp</option><option value="hidden">Ẩn</option></select></div>
+<div class="f"><label for="p-tag">Nhãn (Mới, Hot, -20%)</label><input class="in" id="p-tag"></div>
+<div class="f f--w"><label for="p-short">Mô tả ngắn</label><textarea class="in" id="p-short"></textarea></div>
+<div class="f f--w"><label for="p-hl">Điểm nổi bật (mỗi dòng một ý)</label><textarea class="in" id="p-hl"></textarea></div>
+<div class="f"><label for="p-material">Chất liệu</label><input class="in" id="p-material"></div>
+<div class="f"><label for="p-fit">Form dáng</label><input class="in" id="p-fit"></div>
+<div class="f"><label for="p-care">Bảo quản</label><input class="in" id="p-care"></div>
+<div class="f"><label for="p-origin">Xuất xứ</label><input class="in" id="p-origin"></div>
+<div class="f"><label for="p-chart">Bảng size</label><select class="sel" id="p-chart"><option value="">Không có (freesize)</option><option value="top">Bảng size áo</option><option value="bottom">Bảng size quần</option></select></div>
+<div class="f"><label for="p-tags">Từ khóa (cách nhau bằng dấu phẩy)</label><input class="in" id="p-tags"></div>
+<fieldset class="f f--w"><legend>Size</legend><div id="p-sizes"></div><p class="err" id="e-sizes"></p></fieldset>
+<div class="f f--w"><label>Màu sắc và tồn kho theo size</label><div id="p-colors"></div><p class="err" id="e-colors"></p><button type="button" class="btn btn--ghost btn--sm" id="addColor" style="justify-self:start">+ Thêm màu</button></div>
+</div></div>
+<footer class="dlg__f"><button type="button" class="btn btn--ghost" data-close>Hủy</button><button type="submit" class="btn">Lưu sản phẩm</button></footer></form></dialog>
+<script src="../js/boot.js"></script>
+</body>
+</html>

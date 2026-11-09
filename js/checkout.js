@@ -34,7 +34,7 @@ function validate(form){
   if(r===true){box.textContent='';el.removeAttribute('aria-invalid')}else{box.textContent=r;el.setAttribute('aria-invalid','true');if(!first)first=el}});
  return first;
 }
-function place(form){
+async function place(form){
  const its=UP.cart.items();
  if(!its.length){UP.toast('Giỏ hàng đang trống, hãy chọn vài món trước nhé.',{type:'error'});return}
  const bad=validate(form);
@@ -48,8 +48,10 @@ function place(form){
   shipping:{method:state.ship,label:cfg.shipping[state.ship].label,fee:fee},
   payment:{method:state.pay,status:state.pay==='vietqr'?'unpaid':'cod'},
   totals:{subtotal:sub,shipping:fee,total:sub+fee}};
- $('place').disabled=true;UP.orders.add(order);UP.cart.clear();
- try{history.replaceState(null,'','?order='+order.code)}catch(e){}
+ $('place').disabled=true;
+ try{await UP.orders.add(order)}catch(e){$('place').disabled=false;UP.toast((e&&e.code==='permission-denied'?'Không gửi được đơn hàng do cấu hình bảo mật. Vui lòng liên hệ cửa hàng.':'Không gửi được đơn hàng, bạn kiểm tra mạng và thử lại nhé.'),{type:'error',title:'Chưa đặt được hàng'});return}
+ UP.cart.clear();
+ try{history.replaceState(null,'','?order='+order.id)}catch(e){}
  showDone(order);scrollTo(0,0);
  UP.toast('Mã đơn hàng của bạn là '+order.code+'.',{type:'success',title:'Đặt hàng thành công'});
 }
@@ -83,10 +85,11 @@ root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='editCart')UP.cart.open();
  else if(b.dataset.copy!==undefined){const t=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>UP.toast('Đã sao chép: '+t,{type:'success',duration:2200}),()=>UP.toast('Không sao chép được, bạn chép thủ công nhé.',{type:'error'}))}
- else if(b.id==='paidBtn'){const o=UP.orders.update(new URLSearchParams(location.search).get('order'),{payment:{method:'vietqr',status:'claimed'}});if(o){UP.toast('Cảm ơn bạn, shop sẽ kiểm tra khoản chuyển khoản.',{type:'success'});showDone(o)}}
+ else if(b.id==='paidBtn'){b.disabled=true;UP.orders.update(new URLSearchParams(location.search).get('order'),{payment:{method:'vietqr',status:'claimed'}}).then(o=>{if(o){UP.toast('Cảm ơn bạn, shop sẽ kiểm tra khoản chuyển khoản.',{type:'success'});showDone(o)}}).catch(()=>{b.disabled=false;UP.toast('Chưa gửi được xác nhận, bạn thử lại nhé.',{type:'error'})})}
 });
 document.addEventListener('cart:change',()=>{if($('sum'))drawSum()});
 
-const o=qs.get('order')&&UP.orders.get(qs.get('order'));
-if(o)showDone(o);else showForm();
+const oid=qs.get('order');
+if(oid){root.innerHTML='<p>Đang tải đơn hàng...</p>';UP.orders.fetch(oid).then(o=>{if(o)showDone(o);else{UP.toast('Không tìm thấy đơn hàng này.',{type:'error'});showForm()}}).catch(()=>{UP.toast('Không tải được đơn hàng.',{type:'error'});showForm()})}
+else showForm();
 })();

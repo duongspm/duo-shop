@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Đơn hàng | Urban Pulse Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-base="../" data-admin data-core="js/firebase-config.js,js/firebase-init.js,js/mock-data.js,js/store.js,js/orders.js,admin/js/core.js,js/notify.js,admin/js/auth.js" data-scripts="admin/js/orders.js">
+<div class="adm">
+<div data-include="inc/sidebar.html"></div>
+<main class="main">
+<header class="top"><button type="button" class="burger" id="sideBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="side">☰</button><h1>Đơn hàng</h1><span class="sp"></span></header>
+<div class="tabs" id="tabs" role="group" aria-label="Lọc theo trạng thái"></div>
+<div class="bar-t"><input class="in" id="q" type="search" placeholder="Tìm mã đơn, tên, số điện thoại" aria-label="Tìm đơn hàng"><span class="sp"></span><button class="btn btn--ghost btn--sm" id="bCsv" type="button">Xuất CSV</button><button class="btn btn--bad btn--sm" id="bClear" type="button">Xóa tất cả đơn</button></div>
+<div class="card"><div class="tw" id="list"></div></div>
+</main>
+</div>
+<div data-include="inc/ui.html"></div>
+<dialog class="dlg" id="odlg" aria-labelledby="oTitle"><div class="dlg__in"><header class="dlg__h"><h2 id="oTitle">Đơn hàng</h2><button type="button" class="x" data-close aria-label="Đóng">✕</button></header><div class="dlg__b" id="oBody"></div><footer class="dlg__f" id="oFoot"></footer></div></dialog>
+<script src="../js/boot.js"></script>
+</body>
+</html>

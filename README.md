@@ -15,7 +15,16 @@ Lưu ý SEO: phần dùng chung được nạp bằng JavaScript. Google đọc 
 ## Thông báo
 `UP.toast('Nội dung',{type:'success|error|info',title,action:{label,onClick}})` và `UP.modal({title,body,actions})` (file `js/notify.js`), dùng được ở mọi trang.
 
+## Firebase
+Làm theo `SETUP-FIREBASE.md` để bật đăng nhập admin (email và mật khẩu), Firestore và quy tắc bảo mật (`firestore.rules`). Chưa làm thì trang chạy chế độ thử bằng localStorage.
+
+## Trang quản trị (`admin/`)
+Mở `admin/index.html` (Live Server). Tổng quan, Sản phẩm (thêm, sửa, ẩn, xóa, sao lưu JSON), Đơn hàng (lọc, đổi trạng thái, xuất CSV).
+Hiện chạy bằng localStorage của trình duyệt: sửa sản phẩm ở admin thì cửa hàng đổi theo ngay trong cùng trình duyệt, đơn khách đặt hiện ở admin.
+CHƯA có đăng nhập, nên chưa được đưa lên mạng thật. Bước sau: Firebase Authentication và Firestore.
+
 ## Cấu trúc
+- `admin/`: trang quản trị (`index.html`, `products.html`, `orders.html`, `admin.css`, `js/`, `inc/`)
 - `inc/`: header, footer, newsletter, overlays (giỏ hàng, toast, modal, nút nổi)
 - `index.html`: trang chủ
 - `checkout.html`: trang thanh toán (thông tin nhận hàng, vận chuyển, VietQR hoặc COD, xác nhận đơn)
@@ -34,6 +43,7 @@ Lưu ý SEO: phần dùng chung được nạp bằng JavaScript. Google đọc 
 - `js/cart.js`: giỏ hàng lưu `localStorage`
 - `js/home.js`: trang chủ (hiển thị sản phẩm, lọc, bản tin)
 - `js/config.js`: cấu hình cửa hàng (ngân hàng VietQR, phí giao hàng). Điền thông tin thật trước khi chạy thật
+- `js/store.js`: kho sản phẩm trong localStorage (admin sửa, cửa hàng đọc)
 - `js/orders.js`: lưu đơn hàng (localStorage, sau này Firestore)
 - `js/checkout.js`: logic thanh toán
 - `js/shop.js`: logic trang Shop

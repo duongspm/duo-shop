@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tổng quan | Urban Pulse Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-base="../" data-admin data-core="js/firebase-config.js,js/firebase-init.js,js/mock-data.js,js/store.js,js/orders.js,admin/js/core.js,js/notify.js,admin/js/auth.js" data-scripts="admin/js/dashboard.js">
+<div class="adm">
+<div data-include="inc/sidebar.html"></div>
+<main class="main">
+<header class="top"><button type="button" class="burger" id="sideBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="side">☰</button><h1>Tổng quan</h1><span class="sp"></span><button class="btn btn--ghost btn--sm" id="bSeed" type="button">Thêm đơn mẫu</button></header>
+<section class="grid4" id="stats" aria-label="Số liệu nhanh"></section>
+<section class="cols"><div class="card"><h2>Doanh thu 7 ngày gần nhất</h2><div class="bars" id="bars" role="img" aria-label="Biểu đồ doanh thu 7 ngày"></div></div><div class="card"><h2>Cảnh báo tồn kho</h2><div id="low"></div></div></section>
+<section class="cols"><div class="card"><h2>Đơn hàng mới nhất</h2><div class="tw" id="recent"></div></div><div class="card"><h2>Bán chạy</h2><div id="top"></div></div></section>
+</main>
+</div>
+<div data-include="inc/ui.html"></div>
+
+<script src="../js/boot.js"></script>
+</body>
+</html>
