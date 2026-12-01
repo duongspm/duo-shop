@@ -18,13 +18,16 @@ Lưu ý SEO: phần dùng chung được nạp bằng JavaScript. Google đọc 
 ## Firebase
 Làm theo `SETUP-FIREBASE.md` để bật đăng nhập admin (email và mật khẩu), Firestore và quy tắc bảo mật (`firestore.rules`). Chưa làm thì trang chạy chế độ thử bằng localStorage.
 
+## Ảnh sản phẩm
+Xem `SETUP-IMAGES.md`: ảnh để trong `images/products/` hoặc tải thẳng trong admin lên Vercel Blob (`api/upload.js`, cần `package.json`).
+
 ## Trang quản trị (`admin/`)
 Mở `admin/index.html` (Live Server). Tổng quan, Sản phẩm (thêm, sửa, ẩn, xóa, sao lưu JSON), Đơn hàng (lọc, đổi trạng thái, xuất CSV).
 Hiện chạy bằng localStorage của trình duyệt: sửa sản phẩm ở admin thì cửa hàng đổi theo ngay trong cùng trình duyệt, đơn khách đặt hiện ở admin.
 CHƯA có đăng nhập, nên chưa được đưa lên mạng thật. Bước sau: Firebase Authentication và Firestore.
 
 ## Cấu trúc
-- `admin/`: trang quản trị (`index.html`, `products.html`, `orders.html`, `admin.css`, `js/`, `inc/`)
+- `admin/`: trang quản trị (`index.html`, `products.html`, `categories.html`, `orders.html`, `admin.css`, `js/`, `inc/`)
 - `inc/`: header, footer, newsletter, overlays (giỏ hàng, toast, modal, nút nổi)
 - `index.html`: trang chủ
 - `checkout.html`: trang thanh toán (thông tin nhận hàng, vận chuyển, VietQR hoặc COD, xác nhận đơn)

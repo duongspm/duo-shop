@@ -7,7 +7,7 @@
 <title>Sản phẩm | Urban Pulse Admin</title>
 <link rel="stylesheet" href="admin.css">
 </head>
-<body data-base="../" data-admin data-core="js/firebase-config.js,js/firebase-init.js,js/mock-data.js,js/store.js,js/orders.js,admin/js/core.js,js/notify.js,admin/js/auth.js" data-scripts="admin/js/products.js">
+<body data-base="../" data-admin data-core="js/firebase-config.js,js/firebase-init.js,js/mock-data.js,js/store.js,js/orders.js,admin/js/core.js,js/notify.js,admin/js/auth.js" data-scripts="admin/js/upload.js,admin/js/products.js">
 <div class="adm">
 <div data-include="inc/sidebar.html"></div>
 <main class="main">
@@ -37,7 +37,8 @@
 <div class="f"><label for="p-chart">Bảng size</label><select class="sel" id="p-chart"><option value="">Không có (freesize)</option><option value="top">Bảng size áo</option><option value="bottom">Bảng size quần</option></select></div>
 <div class="f"><label for="p-tags">Từ khóa (cách nhau bằng dấu phẩy)</label><input class="in" id="p-tags"></div>
 <fieldset class="f f--w"><legend>Size</legend><div id="p-sizes"></div><p class="err" id="e-sizes"></p></fieldset>
-<div class="f f--w"><label>Màu sắc và tồn kho theo size</label><div id="p-colors"></div><p class="err" id="e-colors"></p><button type="button" class="btn btn--ghost btn--sm" id="addColor" style="justify-self:start">+ Thêm màu</button></div>
+<div class="f f--w"><label>Ảnh chung của sản phẩm (dùng khi một màu chưa có ảnh riêng)</label><div id="p-shared"></div></div>
+<div class="f f--w"><label>Màu sắc, tồn kho theo size và ảnh</label><div id="p-colors"></div><p class="err" id="e-colors"></p><button type="button" class="btn btn--ghost btn--sm" id="addColor" style="justify-self:start">+ Thêm màu</button></div>
 </div></div>
 <footer class="dlg__f"><button type="button" class="btn btn--ghost" data-close>Hủy</button><button type="submit" class="btn">Lưu sản phẩm</button></footer></form></dialog>
 <script src="../js/boot.js"></script>

@@ -10,8 +10,8 @@ Dùng gói Spark (miễn phí) là đủ. Bản này CHƯA dùng Firebase Storag
    (apiKey của web app không phải bí mật, bảo mật nằm ở quy tắc Firestore ở bước 4.)
 
 ## 2. Bật đăng nhập email và mật khẩu (chỉ cho admin)
-1. Build, Authentication, Get started, tab Sign-in method, bật **Email/Password**.
 2. Tab Users, **Add user**: nhập email và mật khẩu của bạn. Đây là tài khoản admin cố định, trang không có chỗ đăng ký.
+1. Build, Authentication, Get started, tab Sign-in method, bật **Email/Password**.
 3. Copy **User UID** của tài khoản vừa tạo (cột "User UID").
 
 ## 3. Tạo Firestore và cấp quyền admin

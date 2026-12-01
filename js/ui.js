@@ -8,7 +8,7 @@ UP.esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"'
 UP.cardHTML=function(p){
  const out=!UP.inStock(p),esc=UP.esc;
  const tag=out?'<span class="tg out">Hết hàng</span>':p.tag?'<span class="tg">'+esc(p.tag)+'</span>':'';
- const img=(p.colors[0].images||[])[0];
+ const img=UP.cover(p);
  const media=img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy">':'Ảnh sản phẩm';
  const price='<b>'+(p.compareAtPrice?'<s class="old">'+UP.money(p.compareAtPrice)+'</s>':'')+UP.money(p.price)+'</b>';
  const opts=p.colors.map(c=>c.name).join(' · ')+(p.sizes.length>1?' · Size '+p.sizes[0]+'–'+p.sizes[p.sizes.length-1]:'');

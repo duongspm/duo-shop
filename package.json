@@ -1,0 +1,8 @@
+{
+  "name": "urban-pulse",
+  "private": true,
+  "description": "Urban Pulse streetwear store (static site + Vercel Function upload ảnh)",
+  "dependencies": {
+    "@vercel/blob": "latest"
+  }
+}

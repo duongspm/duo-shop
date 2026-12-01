@@ -18,7 +18,7 @@ function render(){
 }
 
 /* ---- trình sửa sản phẩm ---- */
-let editing=null,slugTouched=false,sizes=[],cols=[];
+let editing=null,slugTouched=false,sizes=[],cols=[],shared=[],uploaded=[],removed=[],saved=false;
 function setErr(id,msg){$('e-'+id).textContent=msg||'';const el=$('p-'+id);el&&(msg?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid'))}
 function renderSizes(){
  $('p-sizes').innerHTML=SIZES.map(s=>'<label class="chk"><input type="checkbox" data-size="'+esc(s)+'"'+(sizes.includes(s)?' checked':'')+'> '+esc(s)+'</label>').join('');
@@ -26,7 +26,7 @@ function renderSizes(){
 function renderColors(){
  $('p-colors').innerHTML=cols.map((c,i)=>'<div class="crow"><div class="crow__h"><input class="in" data-ci="'+i+'" data-k="name" value="'+esc(c.name)+'" placeholder="Tên màu (ví dụ Đen)" aria-label="Tên màu"><input type="color" data-ci="'+i+'" data-k="hex" value="'+esc(c.hex)+'" aria-label="Mã màu"><button type="button" class="btn btn--bad btn--sm" data-rm="'+i+'">Xóa màu</button></div>'+
   '<div class="stk">'+sizes.map(s=>'<label>'+esc(s)+'<input class="in" type="number" min="0" step="1" data-ci="'+i+'" data-k="stock" data-s="'+esc(s)+'" value="'+(c.stock[s]||0)+'"></label>').join('')+(sizes.length?'':'<span class="small">Chọn size ở trên để nhập tồn kho.</span>')+'</div>'+
-  '<textarea class="in" data-ci="'+i+'" data-k="images" placeholder="Đường dẫn ảnh, mỗi dòng một ảnh (ví dụ images/ao-kem-1.webp)" aria-label="Ảnh">'+esc(c.images)+'</textarea></div>').join('');
+  imgsHTML(c.images,'c'+i)+'</div>').join('');
 }
 function open(p){
  editing=p?p.id:null;slugTouched=!!p;
@@ -36,9 +36,10 @@ function open(p){
  $('p-price').value=d.price||'';$('p-compare').value=d.compareAtPrice||'';$('p-tag').value=d.tag||'';$('p-short').value=d.short||'';$('p-hl').value=(d.highlights||[]).join('\n');
  $('p-material').value=d.material||'';$('p-fit').value=d.fit||'';$('p-care').value=d.care||'';$('p-origin').value=d.origin||'';$('p-chart').value=d.sizeChart||'';$('p-tags').value=(d.tags||[]).join(', ');
  sizes=d.sizes.slice();
- cols=d.colors.map(c=>({name:c.name,hex:c.hex,stock:Object.fromEntries(d.sizes.map((s,i)=>[s,(c.stock||[])[i]||0])),images:(c.images||[]).join('\n')}));
+ cols=d.colors.map(c=>({name:c.name,hex:c.hex,stock:Object.fromEntries(d.sizes.map((s,i)=>[s,(c.stock||[])[i]||0])),images:(c.images||[]).slice()}));
+ shared=(d.images||[]).slice();uploaded=[];removed=[];saved=false;
  ['name','slug','price','compare','sizes','colors'].forEach(k=>setErr(k,''));
- renderSizes();renderColors();dlg.showModal();$('p-name').focus();
+ renderSizes();renderColors();renderShared();dlg.showModal();$('p-name').focus();
 }
 function collect(){
  const g=id=>$('p-'+id).value.trim();let ok=true;const bad=(k,m)=>{setErr(k,m);ok=false};
@@ -55,20 +56,50 @@ function collect(){
  if(!ok)return null;
  const base=editing?Object.assign({},S.get(editing)):{brand:'Urban Pulse',gender:'unisex',returnDays:7,model:'[Điền thông tin người mẫu]'};delete base.variants;
  const p=Object.assign(base,{id:editing||slug,slug:slug,name:name,category:g('cat'),type:g('type'),status:g('status'),price:price,short:g('short'),highlights:$('p-hl').value.split('\n').map(x=>x.trim()).filter(Boolean),material:g('material'),fit:g('fit'),care:g('care'),origin:g('origin'),sizeChart:g('chart'),tags:g('tags').split(',').map(x=>x.trim()).filter(Boolean),sizes:sz,
-  colors:cols.map(c=>({name:c.name.trim(),hex:c.hex,stock:sz.map(s=>Math.max(0,Math.floor(+c.stock[s]||0))),images:c.images.split('\n').map(x=>x.trim()).filter(Boolean)}))});
+  colors:cols.map(c=>({name:c.name.trim(),hex:c.hex,stock:sz.map(s=>Math.max(0,Math.floor(+c.stock[s]||0))),images:c.images.slice()}))});
  if(cmp!==null)p.compareAtPrice=cmp;else delete p.compareAtPrice;
  if(g('tag'))p.tag=g('tag');else delete p.tag;
+ if(shared.length)p.images=shared.slice();else delete p.images;
  return p;
 }
+/* ---- quản lý ảnh: nhiều ảnh mỗi màu và ảnh chung ---- */
+const imgSrc=u=>/^(https?:)?\/\//.test(u)||u.charAt(0)==='/'?u:'../'+u;
+function imgsHTML(arr,key){
+ return '<div class="imgs" data-key="'+key+'">'+arr.map((u,i)=>'<figure class="im"><img src="'+esc(imgSrc(u))+'" alt="Ảnh '+(i+1)+'">'+(i===0?'<span class="im__c">Ảnh bìa</span>':'')+'<div class="im__b"><button type="button" data-ia="l" data-i="'+i+'" aria-label="Chuyển sang trái"'+(i?'':' disabled')+'>◀</button><button type="button" data-ia="r" data-i="'+i+'" aria-label="Chuyển sang phải"'+(i<arr.length-1?'':' disabled')+'>▶</button><button type="button" data-ia="x" data-i="'+i+'" aria-label="Xóa ảnh">✕</button></div></figure>').join('')+'<div class="im__add"><label class="btn btn--ghost btn--sm">Tải ảnh lên<input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-up></label><button type="button" class="btn btn--ghost btn--sm" data-ia="url">Dán đường dẫn</button></div></div>';
+}
+function renderShared(){$('p-shared').innerHTML=imgsHTML(shared,'shared')}
+const arrOf=key=>key==='shared'?shared:(cols[+key.slice(1)]||{}).images;
+const rerender=key=>{if(key==='shared')renderShared();else renderColors()};
+function imgAction(e){
+ const b=e.target.closest('[data-ia]');if(!b)return;const key=b.closest('.imgs').dataset.key,arr=arrOf(key),i=+b.dataset.i,a=b.dataset.ia;
+ if(a==='x'){const u=arr.splice(i,1)[0];if(UP.isBlob&&UP.isBlob(u))removed.push(u);rerender(key)}
+ else if(a==='l'||a==='r'){const j=a==='l'?i-1:i+1;if(j>=0&&j<arr.length){const t=arr[i];arr[i]=arr[j];arr[j]=t;rerender(key)}}
+ else if(a==='url'){
+  const u=(prompt('Dán đường dẫn ảnh (ví dụ images/products/ao-1.webp hoặc https://...)')||'').trim();if(!u)return;
+  if(!/^(images\/|\/|https?:\/\/)/.test(u)){UP.toast('Đường dẫn cần bắt đầu bằng images/ hoặc https://',{type:'error'});return}
+  arr.push(u);rerender(key)}
+}
+async function imgUpload(e){
+ const inp=e.target.closest('[data-up]');if(!inp)return;const key=inp.closest('.imgs').dataset.key,files=[...inp.files];inp.value='';if(!files.length)return;
+ let n=0;
+ for(const f of files){
+  try{const u=await UP.uploadImage(f);arrOf(key).push(u);uploaded.push(u);n++}
+  catch(err){UP.toast(err.message||'Không tải được ảnh.',{type:'error',title:'Tải ảnh lỗi: '+f.name});if(err.code==='no-auth'||/^upload-(401|403|404)$/.test(err.code||''))break}}
+ rerender(key);if(n)UP.toast('Đã tải lên '+n+' ảnh. Bấm "Lưu sản phẩm" để áp dụng.',{type:'success'});
+}
+['p-colors','p-shared'].forEach(id=>{$(id).addEventListener('click',imgAction);$(id).addEventListener('change',imgUpload)});
+function cleanupRemoved(p){const keep=new Set(UP.allImages(p));removed.filter(u=>!keep.has(u)).forEach(u=>UP.deleteImage(u))}
+dlg.addEventListener('close',()=>{if(!saved)uploaded.forEach(u=>UP.deleteImage(u));uploaded=[];removed=[]});
+
 form.addEventListener('submit',async e=>{e.preventDefault();const p=collect();
  if(!p){UP.toast('Vui lòng kiểm tra các ô được đánh dấu.',{type:'error',title:'Chưa lưu được'});return}
- try{await S.upsert(p)}catch(err){return fail(err)}dlg.close();render();UP.toast('Đã lưu "'+p.name+'".',{type:'success'})});
+ try{await S.upsert(p)}catch(err){return fail(err)}saved=true;cleanupRemoved(p);dlg.close();render();UP.toast('Đã lưu "'+p.name+'".',{type:'success'})});
 $('p-name').addEventListener('input',e=>{if(!slugTouched)$('p-slug').value=UP.slugify(e.target.value)});
 $('p-slug').addEventListener('input',()=>{slugTouched=true});
 $('p-sizes').addEventListener('change',e=>{const s=e.target.dataset.size;if(!s)return;sizes=e.target.checked?sizes.concat(s):sizes.filter(x=>x!==s);renderColors()});
 $('p-colors').addEventListener('input',e=>{const t=e.target,i=t.dataset.ci;if(i===undefined)return;const c=cols[+i];if(t.dataset.k==='stock')c.stock[t.dataset.s]=t.value;else c[t.dataset.k]=t.value});
 $('p-colors').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cols.splice(+b.dataset.rm,1);renderColors()}});
-$('addColor').addEventListener('click',()=>{cols.push({name:'',hex:'#14110f',stock:{},images:''});renderColors()});
+$('addColor').addEventListener('click',()=>{cols.push({name:'',hex:'#14110f',stock:{},images:[]});renderColors()});
 dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]'))dlg.close()});
 
 /* ---- thao tác trên danh sách ---- */

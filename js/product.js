@@ -23,7 +23,7 @@ root.innerHTML='<div class="gal"><div class="gal__main" id="gMain"></div><div cl
 '<details><summary>Giao hàng và đổi trả</summary><p>Giao nhanh 2 giờ nội thành, các tỉnh khác theo đơn vị vận chuyển. Đổi size trong '+p.returnDays+' ngày với sản phẩm chưa giặt, còn tem mác và hóa đơn. Phí và điều kiện chi tiết xem ở các trang chính sách.</p></details></div>';
 
 const $=id=>document.getElementById(id);
-function drawGallery(){const c=col(),imgs=c.images||[],n=imgs.length||4,gi=Math.min(st.gi,n-1);
+function drawGallery(){const c=col(),imgs=UP.imagesFor(p,c),n=imgs.length||4,gi=Math.min(st.gi,n-1);
  $('gMain').innerHTML=imgs.length?'<img src="'+esc(imgs[gi])+'" alt="'+esc(p.name)+' màu '+esc(c.name)+', ảnh '+(gi+1)+'">':'<div class="ph ph--'+p.type+'" style="--c:'+c.hex+'"><small>Ảnh sản phẩm · '+VIEWS[gi]+'</small></div>';
  $('gThumbs').innerHTML=Array.from({length:n},(_,i)=>'<button type="button" data-g="'+i+'" aria-label="Xem ảnh '+(i+1)+'" aria-current="'+(i===gi)+'">'+(imgs.length?'<img src="'+esc(imgs[i])+'" alt="">':'<span class="ph ph--'+p.type+'" style="--c:'+c.hex+'"></span>')+'</button>').join('')}
 function drawColors(){$('cSw').innerHTML=p.colors.map((c,i)=>'<button type="button" class="sw" data-i="'+i+'" style="background:'+c.hex+'" aria-label="'+esc(c.name)+(anyLeft(c.name)?'':' (hết hàng)')+'" aria-pressed="'+(i===st.ci)+'"></button>').join('');
@@ -39,7 +39,7 @@ function all(){drawGallery();drawColors();drawSizes();drawPrice();drawBuy()}
 function add(quiet){const c=col(),v=st.size&&vOf(c.name,st.size);
  if(!st.size){UP.toast('Vui lòng chọn size trước khi thêm vào giỏ.',{type:'error',title:'Chưa chọn size'});const g=$('sizes');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');const f=g.querySelector('.chip:not([disabled])');f&&f.focus();return false}
  if(!v||v.stock<1){UP.toast('Size này đã hết hàng, bạn chọn size khác nhé.',{type:'error'});return false}
- const r=UP.cart.add({sku:v.sku,id:p.id,slug:p.slug,name:p.name,color:c.name,hex:c.hex,size:st.size,price:v.price,max:v.stock,image:(c.images||[])[0]||''},st.qty);
+ const r=UP.cart.add({sku:v.sku,id:p.id,slug:p.slug,name:p.name,color:c.name,hex:c.hex,size:st.size,price:v.price,max:v.stock,image:UP.imagesFor(p,c)[0]||''},st.qty);
  if(r.clamped)UP.toast('Trong kho chỉ còn '+v.stock+' sản phẩm này, giỏ hàng được giữ ở mức tối đa.',{type:'info'});
  else if(!quiet)UP.toast(p.name+' ('+c.name+', '+st.size+') đã được thêm vào giỏ hàng.',{type:'success',title:'Đã thêm vào giỏ',action:{label:'Xem giỏ hàng',onClick:UP.cart.open}});
  return true}
@@ -64,7 +64,7 @@ const set=(s,a,v)=>{const n=document.querySelector(s);n&&n.setAttribute(a,v)};
 set('meta[name=description]','content',desc);set('link[rel=canonical]','href',url);
 const ld=document.createElement('script');ld.type='application/ld+json';
 ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.short,sku:p.id,brand:{'@type':'Brand',name:p.brand},category:cat,
- image:p.colors.reduce((a,c)=>a.concat(c.images||[]),[]),
+ image:UP.allImages(p).map(u=>new URL(u,location.href).href),
  offers:{'@type':'AggregateOffer',priceCurrency:'VND',lowPrice:p.price,highPrice:p.price,offerCount:p.variants.length,url:url,availability:UP.inStock(p)?'https://schema.org/InStock':'https://schema.org/OutOfStock'}});
 document.head.appendChild(ld);
 })();

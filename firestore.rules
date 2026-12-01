@@ -43,6 +43,11 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     match /orders/{id} {
       allow get: if true;            // id là chuỗi ngẫu nhiên dài, khó đoán (dùng làm đường dẫn xem đơn)
       allow list: if isAdmin();

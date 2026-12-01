@@ -67,3 +67,11 @@ dialog.dlg{width:min(100%,760px);max-height:92vh;padding:0;border:1px solid var(
 .gate__box h1{display:flex;flex-direction:column;margin-bottom:1.2rem;font:1.6rem/1 var(--slab)}.gate__box h1 small{margin-top:.3rem;font:500 .8rem var(--sans);color:var(--must)}
 .err.ok{color:var(--ok)}.lnk{border:0;background:none;color:var(--must);text-decoration:underline;cursor:pointer}
 .side__acct{display:grid;gap:.6rem;padding-top:1rem;border-top:1px solid var(--line)}.side__acct .small{word-break:break-all}.side__btns{display:flex;gap:.4rem;flex-wrap:wrap}
+
+/* quản lý ảnh sản phẩm */
+.imgs{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-start}
+.im{position:relative;width:96px;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--p1)}
+.im img{display:block;width:96px;height:96px;object-fit:cover}
+.im__c{position:absolute;left:4px;top:4px;padding:0 .45rem;border-radius:99px;background:var(--must);color:#111;font-size:.65rem;font-weight:800}
+.im__b{display:flex;justify-content:space-between;padding:2px;background:var(--p2)}.im__b button{width:28px;height:26px;border:0;border-radius:6px;background:none;color:var(--tx);cursor:pointer}.im__b button:hover{background:var(--line)}.im__b button[disabled]{opacity:.3;cursor:default}
+.im__add{display:grid;gap:.4rem;align-content:start}.im__add label{cursor:pointer}

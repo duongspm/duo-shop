@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Danh mục | Urban Pulse Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-base="../" data-admin data-core="js/firebase-config.js,js/firebase-init.js,js/mock-data.js,js/store.js,js/orders.js,admin/js/core.js,js/notify.js,admin/js/auth.js" data-scripts="admin/js/categories.js">
+<div class="adm">
+<div data-include="inc/sidebar.html"></div>
+<main class="main">
+<header class="top"><button type="button" class="burger" id="sideBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="side">☰</button><h1>Danh mục</h1><span class="sp"></span><button class="btn" id="bAdd" type="button">+ Thêm danh mục</button></header>
+<p class="small" style="margin-bottom:1rem">Danh mục hiện ở nút lọc và ô lớn trên trang chủ, trang Shop và form sản phẩm. Thứ tự ở đây là thứ tự hiển thị.</p>
+<div class="card"><div class="tw" id="list"></div></div>
+</main>
+</div>
+<div data-include="inc/ui.html"></div>
+<dialog class="dlg" id="cdlg" aria-labelledby="cTitle"><form id="cform" novalidate>
+<header class="dlg__h"><h2 id="cTitle">Danh mục</h2><button type="button" class="x" data-close aria-label="Đóng">✕</button></header>
+<div class="dlg__b"><div class="fg">
+<div class="f"><label for="c-name">Tên danh mục</label><input class="in" id="c-name"><p class="err" id="e-name"></p></div>
+<div class="f"><label for="c-id">Mã danh mục (dùng trong đường dẫn)</label><input class="in" id="c-id"><p class="err" id="e-id"></p><p class="small" id="c-idnote"></p></div>
+<div class="f f--w"><label for="c-desc">Mô tả ngắn (hiện ở trang Shop và ô danh mục)</label><textarea class="in" id="c-desc"></textarea></div>
+</div></div>
+<footer class="dlg__f"><button type="button" class="btn btn--ghost" data-close>Hủy</button><button type="submit" class="btn">Lưu danh mục</button></footer></form></dialog>
+<script src="../js/boot.js"></script>
+</body>
+</html>

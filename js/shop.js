@@ -68,7 +68,8 @@ function render(){
  /* tiêu đề và địa chỉ */
  const title=st.q?'Kết quả cho “'+st.q+'”':st.cat!=='all'?UP.categories[st.cat]:'Cửa hàng';
  $('shopTitle').textContent=title;
- $('shopSub').textContent=st.q?'Tìm thấy '+out.length+' sản phẩm phù hợp.':'Drop 05: áo, quần và phụ kiện streetwear Urban Pulse.';
+ const cc=st.cat!=='all'&&(UP.categoryList||[]).find(c=>c.id===st.cat);
+ $('shopSub').textContent=st.q?'Tìm thấy '+out.length+' sản phẩm phù hợp.':(cc&&cc.desc)||'Drop 05: áo, quần và phụ kiện streetwear Urban Pulse.';
  const u=new URLSearchParams();
  if(st.cat!=='all')u.set('cat',st.cat);if(st.sort!=='new')u.set('sort',st.sort);if(st.sizes.length)u.set('size',st.sizes.join(','));if(st.colors.length)u.set('color',st.colors.join(','));
  if(st.price)u.set('price',st.price);if(st.stock)u.set('stock','1');if(st.sale)u.set('sale','1');if(st.q)u.set('q',st.q);
