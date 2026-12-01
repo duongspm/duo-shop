@@ -2,9 +2,9 @@
    Phí vận chuyển và thời gian giao dưới đây là GIÁ TRỊ MẪU, chỉnh theo chính sách thật của shop. */
 window.UP=window.UP||{};
 UP.config={
- shop:{name:'Urban Pulse',hotline:'[Hotline]',email:'[Email liên hệ]'},
+ shop:{name:'Urban Pulse',hotline:'0328818203',email:'duongtv071199@gmail.com'},
  /* Tài khoản nhận chuyển khoản VietQR. id là mã BIN hoặc tên viết tắt ngân hàng, ví dụ VCB, MB, TCB (xem vietqr.io/danh-sach-api) */
- bank:{id:'[Mã ngân hàng]',account:'[Số tài khoản]',name:'[Tên chủ tài khoản]',template:'compact2'},
+ bank:{id:'ViettinBank',account:'0328818203',name:'Trinh Thi Thuy Dung',template:'compact2'},
  shipping:{
   standard:{label:'Giao tiêu chuẩn',fee:30000,freeFrom:500000,eta:'2-4 ngày'},
   express:{label:'Giao nhanh 2 giờ',fee:50000,eta:'Trong 2 giờ, chỉ nội thành'}

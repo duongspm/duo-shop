@@ -3,9 +3,10 @@
 window.UP=window.UP||{};
 UP.firebaseConfig={
    apiKey:'AIzaSyD6tN3zCyHWDy-SyRFEPqVLFcgQkCdTfxo',
-   authDomain:'demoproject-3bd8d.firebaseapp.com',
+   authDomain:'https://duo-shop.vercel.app/',
    projectId:'demoproject-3bd8d',
    appId:'1:1062437936309:web:9315fe5c0f6024fc8732fc',
    storageBucket: 'demoproject-3bd8d.firebasestorage.app',
    messagingSenderId: '1062437936309'
 };
+   // authDomain:'demoproject-3bd8d.firebaseapp.com',
